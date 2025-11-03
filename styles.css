@@ -163,7 +163,7 @@ h2 {
 .hero-section {
   background: url('Background\ Hero\ JPEG.jpeg') no-repeat center center/cover;
   background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-    url('images/hero_background.jpg') no-repeat center center/cover;
+    url('Background\ Hero\ JPEG.jpeg') no-repeat center center/cover;
   height: 60vh;
   /* Viewport height */
   display: flex;
@@ -350,15 +350,12 @@ h2 {
   border: none;
 }
 
-.map-placeholder {
-  background-color: #ddd;
-  height: 300px;
-  margin-top: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.map-placeholder img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  /* Ensures the image respects the container boundaries */
   border-radius: 8px;
-  color: #666;
 }
 
 
@@ -414,6 +411,51 @@ footer {
 
   .about-flex {
     flex-direction: column;
+  }
+
+  .about-content {
+    display: flex;
+    /* Keeps image and text side-by-side */
+    /* Change from flex-start to center to align items vertically */
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    /* Allows stacking on small screens */
+  }
+
+  .about-image-column {
+    /* Guarantees this column takes 40% of the row */
+    flex: 0 0 40%;
+    flex-basis: 40%;
+    /* Modern syntax for the same thing */
+
+    text-align: center;
+    /* The old min/max-width are removed here */
+
+    /* Remove 'align-self: flex-start;' as it's now handled by .about-content */
+  }
+
+  .about-text {
+    /* Guarantees this column takes 50% of the row */
+    flex: 0 0 50%;
+    flex-basis: 50%;
+  }
+
+  /* Then, ensure the image itself behaves */
+  .founders-image {
+    width: 100%;
+    /* FORCES the image to be no wider than its 40% column */
+    max-width: 350px;
+    /* Good failsafe, but width: 100% is primary */
+
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    /* Centers the image inside the column */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
   }
 
   .about-image-placeholder {
